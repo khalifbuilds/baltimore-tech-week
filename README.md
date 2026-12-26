@@ -55,3 +55,4 @@ Run `node --test scripts/hosting.test.mjs` with Node 24.
 Food and beverage section — [Coffee and pastries by S O C I A L . C U T on Unsplash](https://unsplash.com/photos/a-breakfast-tray-with-coffee-croissants-and-croissants-hlkmA5Tw3Gk).
 # baltimore-tech-week
 # baltimore-tech-week
+# baltimore-tech-week
