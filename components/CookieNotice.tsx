@@ -39,6 +39,19 @@ function writeConsent(consent: Consent) {
 const acceptAll: Consent = { necessary: true, analytics: true, marketing: true, doNotSell: true };
 const essentialOnly: Consent = { necessary: true, analytics: false, marketing: false, doNotSell: true };
 
+const metaPixelCode = `
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1720092276458855');
+fbq('track', 'PageView');
+`;
+
 export function CookieNotice() {
   const [ready, setReady] = useState(false);
   const [consent, setConsent] = useState<Consent | null>(null);
@@ -67,21 +80,41 @@ export function CookieNotice() {
   function save(next: Consent) {
     if (!next.analytics) trackCampaign(false);
     writeConsent(next);
-    if (consent?.analytics && !next.analytics) window.location.reload();
+    if ((consent?.analytics && !next.analytics) || (consent?.marketing && !next.marketing)) window.location.reload();
     setConsent(next);
     setDraft(next);
     setOpen(false);
   }
 
   if (!ready) return null;
-  if (consent && !open) return consent.analytics ? (
-      <Script
+  if (consent && !open) return (
+    <>
+      {consent.analytics ? (
+        <Script
           src="https://datafa.st/js/script.js"
           data-website-id="dfid_NkMzxK2RVF41zqOJmuxkQ"
           data-domain="www.bmoretechweek.com"
           strategy="afterInteractive"
         />
-  ) : null;
+      ) : null}
+      {consent.marketing ? (
+        <>
+          <Script id="meta-pixel" strategy="afterInteractive">
+            {metaPixelCode}
+          </Script>
+          <noscript>
+            <img
+              height="1"
+              width="1"
+              style={{ display: "none" }}
+              src="https://www.facebook.com/tr?id=1720092276458855&ev=PageView&noscript=1"
+              alt=""
+            />
+          </noscript>
+        </>
+      ) : null}
+    </>
+  );
 
   return (
     <div className={open ? "cookie-layer is-open" : "cookie-layer"}>
