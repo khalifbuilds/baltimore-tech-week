@@ -32,7 +32,6 @@ export default function VolunteerPage() {
       <header className={styles.hero}>
         <Image src="/images/volunteer-checkin.webp" alt="A volunteer handing a guest a badge at check-in" fill priority sizes="100vw" />
         <div className="guide-inner">
-          <strong>{site.dates} · Baltimore, MD</strong>
           <h1>Volunteer at Baltimore Tech Week</h1>
           <p>Everyone’s welcome on the crew. You don’t need a background in tech to greet guests, help a workshop run smoothly or show someone around.</p>
           <div className={styles.actions}>
@@ -53,7 +52,7 @@ export default function VolunteerPage() {
           <article>
             <HandHeart aria-hidden="true" />
             <h3>Lend a hand between sessions</h3>
-            <p>Prefer working behind the scenes? Help a host set out materials and get the room ready for the next workshop.</p>
+            <p>Prefer working behind the scenes? Help a session leader set out materials and get the room ready for the next workshop.</p>
           </article>
           <article>
             <UsersRound aria-hidden="true" />

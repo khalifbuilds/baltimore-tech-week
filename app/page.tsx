@@ -1,9 +1,7 @@
 import { HarborPrint } from "@/components/HarborPrint";
-import { ArrowRight, BriefcaseBusiness, Route, Rocket, Store, CodeXml, Compass } from "lucide-react";
+import { BriefcaseBusiness, Route, Rocket, Store, CodeXml, Compass } from "lucide-react";
 import { PassAction } from "@/components/PassAction";
 import { HarborScene } from "@/components/HarborScene";
-import Link from "next/link";
-import Image from "next/image";
 import { site, studentPrice, ticketPrice } from "@/lib/site";
 import "@fontsource/space-grotesk/latin-500.css";
 import "@fontsource/space-grotesk/latin-600.css";
@@ -70,18 +68,6 @@ export default function Home() {
               <div><dt>Student</dt><dd>{studentPrice}</dd></div>
             </dl>
             <PassAction hero id="hero-list" />
-          </div>
-        </section>
-        <section className="guide-inner home-host" aria-labelledby="home-host-heading">
-          <figure>
-            <Image src="/images/4mlk-lounge.webp" alt="People gathering in the Civic Lounge at 4MLK" width={760} height={500} sizes="(max-width: 760px) 90vw, 36rem" />
-            <figcaption>Photo by <a href="https://www.4mlk.com/">4MLK</a></figcaption>
-          </figure>
-          <div>
-            <h2 id="home-host-heading">Meet your next customer, business partner or teammate</h2>
-            <p>Host a Baltimore Tech Week event to connect directly with Baltimore’s tech community. Teach a skill, introduce a service or let people try your product and tell you what they think.</p>
-            <strong>Hosting is free. Apply by March 5.</strong>
-            <Link className="guide-button" href="/partners">Apply to host <ArrowRight aria-hidden="true" /></Link>
           </div>
         </section>
       </main>

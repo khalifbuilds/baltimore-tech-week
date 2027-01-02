@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { HarborPrint } from "@/components/HarborPrint";
 import { PassAction } from "@/components/PassAction";
-import { closingPartyPrice, closingVenue, kickoffVenue, pageMeta, site, studentPolicy, studentPrice, ticketPrice } from "@/lib/site";
+import { closingVenue, kickoffVenue, pageMeta, site, studentPolicy, studentPrice, ticketPrice } from "@/lib/site";
 import "@fontsource/space-grotesk/latin-600.css";
 import styles from "./tickets.module.css";
 
@@ -22,7 +22,6 @@ export default function TicketsPage() {
   return (
     <main id="main" className="guide festival-guide">
       <div className={`guide-inner ${styles.page}`}>
-        <p>{site.dates} · Baltimore, MD</p>
         <h1>Who will you meet in three days?</h1>
         <p>Bring a question about your career, your business or an idea you’ve been sketching out. Spend three days with Baltimore founders, students and people doing the work you want to try.</p>
         <section className={styles.options} aria-label="Tech Week pass prices">
@@ -35,7 +34,6 @@ export default function TicketsPage() {
             </article>
           ))}
         </section>
-        <p className={styles.terms}><strong>Closing celebration only</strong> · {closingPartyPrice} at {closingVenue.name}.</p>
         <p className={styles.terms}><strong>Student rate</strong> · {studentPolicy}</p>
         <PassAction tickets id="ticket-list" />
         <h2 className={styles.heading}>One pass takes you from NOLA to Unity</h2>

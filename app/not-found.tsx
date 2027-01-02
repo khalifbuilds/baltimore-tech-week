@@ -7,16 +7,13 @@ export default function NotFound() {
         <div className="week-wrap">
           <p className="week-kicker">404</p>
           <h1 className="week-title">Let’s get you back to the week.</h1>
-          <p className="week-lede">Explore the three days or find out how to host an event.</p>
+          <p className="week-lede">Explore the three days or find a way to support Baltimore Tech Week.</p>
           <div className="week-actions">
             <Link className="week-btn" href="/tickets">
               View passes
             </Link>
             <Link className="week-btn week-btn-ghost" href="/">
               Home
-            </Link>
-            <Link className="week-btn week-btn-ghost" href="/partners">
-              Host an Event
             </Link>
           </div>
         </div>

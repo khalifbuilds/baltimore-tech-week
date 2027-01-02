@@ -165,7 +165,6 @@ export function HarborScene() {
         <div className="hero-intro">
           <p className="hero-intro-message">
             <span className="sunset-invite">Three days of tech, new connections and nights out in Baltimore.</span>
-            <small>{site.dates} · Baltimore, MD</small>
           </p>
         </div>
         <button

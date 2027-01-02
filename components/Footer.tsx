@@ -31,7 +31,7 @@ export function Footer() {
               </a>
               <Link href="/about">About</Link>
               <Link href="/about#venue">Venues &amp; directions</Link>
-              <Link href="/partners">Host an Event</Link>
+              <Link href="/volunteer">Volunteer</Link>
               <Link href="/sponsors">Sponsor Tech Week</Link>
               <Link href="/tickets">Pass details</Link>
               <Link href="/privacy">Privacy</Link>

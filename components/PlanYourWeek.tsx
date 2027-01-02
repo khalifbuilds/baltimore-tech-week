@@ -2,14 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { FestivalDays } from "@/components/FestivalDays";
-import { morningVenue, kickoffVenue, hq, site, ticketPricing, passCoverage } from "@/lib/site";
+import { morningVenue, kickoffVenue, hq, ticketPricing, passCoverage } from "@/lib/site";
 
 export function PlanYourWeek() {
   return (
     <main id="main" className="guide festival-guide">
       <div className="guide-inner">
         <h1>About Baltimore Tech Week</h1>
-        <p>{site.dates} · Baltimore, Maryland · All times Eastern</p>
         <p className="festival-welcome">Work with us by day. Go out with us by night. Bring a question you’ve been trying to answer on your own, then spend three days in Baltimore talking it through with people who’ve done it.</p>
         <Link className="guide-button" href="/tickets">View Tech Week passes <ArrowUpRight aria-hidden="true" /></Link>
         <nav className="guide-actions" aria-label="About Baltimore Tech Week sections">

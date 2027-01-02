@@ -341,8 +341,8 @@ export const nav = {
   primary: [
     { href: "/", label: "Home" },
     { href: "/about", label: "About" },
-    { href: "/partners", label: "Host an Event", description: "Lead a workshop, panel or demo.", compactDescription: "Share your expertise." },
     { href: "/sponsors", label: "Sponsor Us", description: "Invest in Baltimore’s tech community.", compactDescription: "Invest in Baltimore’s future." },
+    { href: "/volunteer", label: "Volunteer", description: "Join the crew behind Tech Week.", compactDescription: "Help make Tech Week happen." },
   ],
 };
 

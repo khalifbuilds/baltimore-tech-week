@@ -10,7 +10,7 @@ const sponsorUrl = "https://getwicon.com/bmoretechweekevents/get-involved?type=s
 export const metadata = pageMeta(
   "/sponsors",
   "Sponsor Baltimore Tech Week",
-  `Sponsor Baltimore Tech Week without hosting a session. Community starts at $250, Silver is $500 and Gold is $1,000. Apply by ${hostAndSponsorDeadline.label}.`,
+  `Sponsor Baltimore Tech Week. Community starts at $250, Silver is $500 and Gold is $1,000. Apply by ${hostAndSponsorDeadline.label}.`,
 );
 
 const tiers = [
@@ -55,8 +55,7 @@ export default function SponsorsPage() {
       <div className={`page-top ${styles.page}`}>
         <div className="week-wrap">
           <header className="partnership-hero sponsor-intro">
-            <p className="week-kicker">Sponsor Baltimore Tech Week · {site.dates}</p>
-            <h1>Be seen at Baltimore Tech Week, no session required</h1>
+            <h1>Put your name in the room at Baltimore Tech Week</h1>
           </header>
           <section aria-label="Sponsorship packages" className={styles.tiers}>
             {tiers.map(({ name, price, message, benefits }, index) => (
@@ -85,7 +84,6 @@ export default function SponsorsPage() {
           </section>
           <footer>
             <p><strong>Apply by <time dateTime={hostAndSponsorDeadline.date}>{hostAndSponsorDeadline.label}</time>.</strong></p>
-            <p><em>Want to teach instead? <Link href="/partners">Hosting is free. Apply to host.</Link></em></p>
             <p>Questions? Email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
           </footer>
         </div>
