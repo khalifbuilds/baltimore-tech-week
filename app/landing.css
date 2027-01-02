@@ -257,6 +257,15 @@
   font-size: clamp(.9rem, 1.5vw, 1.15rem);
   letter-spacing: .005em;
 }
+.sunset-dates {
+  display: block;
+  margin-top: .65rem;
+  color: #fff8ea;
+  font-size: clamp(1.25rem, 2.8vw, 1.8rem) !important;
+  font-weight: 600;
+  letter-spacing: .01em !important;
+  text-align: center;
+}
 @media (max-height: 540px) {
   .harbor-pin .hero-intro { top: 4.5rem; }
   .sunset-invite { font-size: clamp(1.25rem, 5vh, 1.65rem); }
@@ -796,7 +805,6 @@
 .home-host figcaption a { text-decoration: underline; }
 .home-host p { margin-block: 1rem; }
 .home-host strong { display: block; margin-bottom: 1.25rem; color: #16365c; }
-.harbor-pin .night-dates { display: block; margin-top: .8rem; color: #fff8ea; font-size: 1rem; letter-spacing: 0; }
 .harbor-pin .topbar :is(a.ticket-nav, .topbar-burger) { min-height: 48px; }
 @media (max-width: 760px) {
   .home-host { grid-template-columns: 1fr; }

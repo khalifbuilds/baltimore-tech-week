@@ -165,6 +165,7 @@ export function HarborScene() {
         <div className="hero-intro">
           <p className="hero-intro-message">
             <span className="sunset-invite">Three days of tech, new connections and nights out in Baltimore.</span>
+            <small className="sunset-dates">{site.dates}</small>
           </p>
         </div>
         <button
@@ -190,7 +191,6 @@ export function HarborScene() {
                 Work with us by day.<br />
                 Go out with us by night.
               </span>
-              {reduced && <small className="night-dates">{site.dates}</small>}
             </p>
           </div>
         </div>
