@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
+import Image from "next/image";
 import { HarborPrint } from "@/components/HarborPrint";
 import { PackageExamples } from "@/components/PackageExamples";
 import { hostAndSponsorDeadline, pageMeta, site } from "@/lib/site";
@@ -10,10 +11,19 @@ const sponsorUrl = "https://getwicon.com/bmoretechweekevents/get-involved?type=s
 export const metadata = pageMeta(
   "/sponsors",
   "Sponsor Baltimore Tech Week",
-  `Sponsor Baltimore Tech Week without hosting a session. Silver is $500 and Gold is $1,000. Apply by ${hostAndSponsorDeadline.label}.`,
+  `Sponsor Baltimore Tech Week without hosting a session. Community starts at $250, Silver is $500 and Gold is $1,000. Apply by ${hostAndSponsorDeadline.label}.`,
 );
 
 const tiers = [
+  {
+    name: "Community",
+    price: "$250",
+    message: "Show your support for local talent.",
+    benefits: [
+      "Your logo and a link on our website",
+      "Your logo in our group sponsor thank-you post",
+    ],
+  },
   {
     name: "Silver",
     price: "$500",
@@ -63,14 +73,11 @@ export default function SponsorsPage() {
                     <li key={benefit}><Check aria-hidden="true" size={20} />{benefit}</li>
                   ))}
                 </ul>
-                <div className={styles.examples}>
+                {name !== "Community" ? <div className={styles.examples}>
                   <PackageExamples tier={name} />
-                </div>
-                {name === "Silver" ? (
-                  <p className={styles.passNote}>Silver does not include Tech Week passes.</p>
-                ) : (
-                  <p className={styles.passNote}>Limited to six companies, shared with Presenting Hosts.</p>
-                )}
+                </div> : null}
+                {name === "Community" ? <p className={styles.passNote}>Community does not include Tech Week passes.</p> : null}
+                {name === "Silver" ? <p className={styles.passNote}>Silver does not include Tech Week passes.</p> : null}
                 <a href={sponsorUrl} className="guide-button" target="_blank" rel="noopener noreferrer">
                   Apply for {name} <ArrowUpRight aria-hidden="true" />
                 </a>
@@ -79,9 +86,20 @@ export default function SponsorsPage() {
           </section>
           <footer>
             <p><strong>Apply by <time dateTime={hostAndSponsorDeadline.date}>{hostAndSponsorDeadline.label}</time>.</strong></p>
-            <p><em>Want to lead a session too? See <Link href="/partners#signature-host">Signature</Link> and <Link href="/partners#panel-sponsor">Presenting Host</Link>.</em></p>
+            <p><em>Want to teach instead? <Link href="/partners">Hosting is free. Apply to host.</Link></em></p>
             <p>Questions? Email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
           </footer>
+          <section className={styles.food} aria-labelledby="food-heading">
+            <div className={styles.foodPhoto}>
+              <Image src="/images/coffee-croissants.jpg" alt="Coffee and fresh pastries on a wooden tray" fill sizes="(max-width: 760px) 92vw, (max-width: 1280px) 42vw, 520px" />
+            </div>
+            <div>
+              <p className="week-kicker">Food &amp; Beverage Partners</p>
+              <h2 id="food-heading">Help fuel Baltimore Tech Week</h2>
+              <p className={styles.foodIntro}>Bring a taste of your restaurant, café, or bakery to Tech Week. We’re looking for local brands to donate drinks, snacks, breakfast or lunch between sessions.</p>
+              <a className="guide-button" href="https://tally.so/r/laRA8X" target="_blank" rel="noopener noreferrer">Send a food or beverage proposal <ArrowUpRight aria-hidden="true" /></a>
+            </div>
+          </section>
         </div>
       </div>
     </main>

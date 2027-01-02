@@ -60,7 +60,7 @@ export function ScheduleBoard() {
 
   function open(id: DayId) {
     setDay(id);
-    window.history.replaceState(null, "", `/schedule#${id}`);
+    window.history.replaceState(null, "", `/about#${id}`);
   }
 
   const active = pillars.find((pillar) => pillar.id === day) ?? pillars[0];

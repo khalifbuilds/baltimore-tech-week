@@ -73,7 +73,7 @@ export function LivePortal() {
             <h2 className="week-title">{day.date}</h2>
           </div>
           <div className="flex flex-wrap gap-4 text-sm">
-            <Link href={`/schedule#${day.id}`} className="underline underline-offset-4">
+              <Link href={`/about#${day.id}`} className="underline underline-offset-4">
               View today&apos;s schedule
             </Link>
             {hq.mapsUrl ? <a href={hq.mapsUrl} className="underline underline-offset-4" target="_blank" rel="noreferrer">Directions to {hq.venue}</a> : null}

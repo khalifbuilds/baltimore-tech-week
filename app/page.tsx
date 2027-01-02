@@ -64,7 +64,7 @@ export default function Home() {
           <HarborPrint day={2} />
           <div className="guide-inner">
             <h2 id="pass-heading">Three days to find your people.</h2>
-            <p>Meet someone at NOLA on Monday. Try a workshop together at 4MLK. By Wednesday’s party at Unity, you’ll have someone to look for when you walk in. One pass covers all three days.</p>
+            <p>Meet someone at NOLA on Monday—the kickoff is free. Try a workshop together at 4MLK. By Wednesday’s party at Unity, you’ll have someone to look for when you walk in. Your pass covers the sessions and closing party.</p>
             <dl className="pass-rates">
               <div><dt>General admission</dt><dd>{ticketPrice}</dd></div>
               <div><dt>Student</dt><dd>{studentPrice}</dd></div>
@@ -80,8 +80,8 @@ export default function Home() {
           <div>
             <h2 id="home-host-heading">Meet your next customer, business partner or teammate</h2>
             <p>Host a Baltimore Tech Week event to connect directly with Baltimore’s tech community. Teach a skill, introduce a service or let people try your product and tell you what they think.</p>
-            <strong>Hosting starts at $250.</strong>
-            <Link className="guide-button" href="/partners">Explore hosting options <ArrowRight aria-hidden="true" /></Link>
+            <strong>Hosting is free. Apply by March 5.</strong>
+            <Link className="guide-button" href="/partners">Apply to host <ArrowRight aria-hidden="true" /></Link>
           </div>
         </section>
       </main>

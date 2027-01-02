@@ -44,7 +44,7 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 ## Event host requests
 
-On-site packages use separate Tally links in lib/hosting.ts. The $50 community event form defaults to https://tally.so/r/OQ0Prp. Set INDEPENDENT_EVENT_TALLY_URL at build time to override it. Keep HOSTING_OPEN=false for this flow. Tally requests do not reserve inventory or collect verified payments here. Review existing host_requests and host_applications before assigning rooms. Preserve legacy tier 2 commitments. Current packages are Community Host (0) and Featured Host (1).
+The public host page sends all applications to the external host form in `lib/hosting.ts`. The current offer is two free room types: Build (20 seats, hands-on) and Grow (75 seats, talks and panels). Screening questions are documented in `docs/host-forms/host-application.md`. Review existing host requests and applications before assigning rooms, and preserve any legacy commitments individually.
 
 See FESTIVAL-AUDIT.md for operational dependencies.
 

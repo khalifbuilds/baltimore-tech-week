@@ -187,7 +187,10 @@ export function HarborScene() {
               <span>Tech Week</span>
             </h1>
             <p className="night-eyebrow night-title-date">
-              <span className="night-title-accent">Connect. Learn. Grow.</span>
+              <span className="night-title-accent">
+                Work with us by day.<br />
+                Go out with us by night.
+              </span>
               {reduced && <small className="night-dates">{site.dates}</small>}
             </p>
           </div>

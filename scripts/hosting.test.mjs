@@ -1,14 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { packages, parseProposal } from "../lib/hosting.ts";
+import { rooms, parseProposal } from "../lib/hosting.ts";
 
 const proposal = {
   organization: "Example", name: "Pat", email: "pat@example.com",
   title: "Meetup", description: "Networking for founders", registration: "Yes",
 };
 
-test("Both packages accept either registration plan without reserving time", () => {
-  assert.deepEqual(packages.map(p => [p.price, p.seats]), [[250,20],[500,75]]);
+test("Both rooms accept either registration plan without reserving time", () => {
+  assert.deepEqual(rooms.map(p => [p.name, p.seats]), [["Build",20],["Grow",75]]);
   for (const tier of [0,1]) {
     for (const registration of ["Yes","No"]) {
       const data = {...proposal, registration};

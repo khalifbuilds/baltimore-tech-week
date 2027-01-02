@@ -1,7 +1,5 @@
 "use client";
 
-import { ArrowRight, ChevronDown, HandHeart, Mic, UsersRound } from "lucide-react";
-import styles from "./Topbar.module.css";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
@@ -13,64 +11,6 @@ function isCurrent(pathname: string, href: string) {
   if (href.includes("#")) return false;
   const path = href.split("#")[0];
   return pathname === path || pathname.startsWith(`${path}/`);
-}
-
-const icons = { "/partners": Mic, "/sponsors": HandHeart, "/volunteer": UsersRound };
-
-function GetInvolved({ closeDrawer }: { closeDrawer?: () => void }) {
-  const pathname = usePathname();
-  const menu = useRef<HTMLDetailsElement>(null);
-
-  useEffect(() => {
-    if (closeDrawer) return;
-    const element = menu.current!;
-    const close = () => { element.open = false; };
-    const outside = (event: Event) => {
-      if (!element.contains(event.target as Node)) close();
-    };
-    const mobile = window.matchMedia("(max-width: 1040px)");
-    document.addEventListener("pointerdown", outside);
-    document.addEventListener("focusin", outside);
-    mobile.addEventListener("change", close);
-    return () => {
-      document.removeEventListener("pointerdown", outside);
-      document.removeEventListener("focusin", outside);
-      mobile.removeEventListener("change", close);
-    };
-  }, [closeDrawer]);
-
-  return (
-    <details
-      ref={menu}
-      className={styles.group}
-      onKeyDown={event => {
-        if (event.key !== "Escape" || !event.currentTarget.open) return;
-        event.stopPropagation();
-        event.currentTarget.open = false;
-        event.currentTarget.querySelector("summary")?.focus();
-      }}
-    >
-      <summary className={closeDrawer ? "topbar-drawer-link" : "harbor-link"}>
-        Get Involved <ChevronDown size={18} aria-hidden="true" />
-      </summary>
-      <div className={styles.options}>
-        {nav.involved.map(({ href, label, description, compactDescription }) => {
-          const Icon = icons[href as keyof typeof icons];
-          return (
-            <Link key={href} href={href} aria-current={isCurrent(pathname, href) ? "page" : undefined}
-              onClick={() => {
-                if (menu.current) menu.current.open = false;
-                closeDrawer?.();
-              }}>
-              <Icon className={styles.icon} size={21} aria-hidden="true" />
-              <span>{label}<small>{closeDrawer ? description : compactDescription}</small></span>
-              {!closeDrawer && <ArrowRight className={styles.arrow} size={16} aria-hidden="true" />}
-            </Link>
-          );
-        })}
-      </div>
-    </details>
-  );
 }
 
 export function Topbar({
@@ -169,7 +109,6 @@ export function Topbar({
             </Link>
           </span>
         ))}
-        <GetInvolved />
         {showTicket && <Link className="ticket-nav" href={ticket.href}>{ticket.label}</Link>}
       </nav>
       {open ? (
@@ -192,7 +131,6 @@ export function Topbar({
                 {item.label}
               </Link>
             ))}
-            <GetInvolved closeDrawer={() => setOpenPath(null)} />
             {showTicket && <Link className="topbar-drawer-link ticket-nav" href={ticket.href} onClick={() => setOpenPath(null)}>{ticket.label}</Link>}
           </div>
         </div>

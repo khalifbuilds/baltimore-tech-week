@@ -2,15 +2,15 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { HarborPrint } from "@/components/HarborPrint";
 import { PassAction } from "@/components/PassAction";
-import { closingVenue, kickoffVenue, pageMeta, site, studentPolicy, studentPrice, ticketPrice } from "@/lib/site";
+import { closingPartyPrice, closingVenue, kickoffVenue, pageMeta, site, studentPolicy, studentPrice, ticketPrice } from "@/lib/site";
 import "@fontsource/space-grotesk/latin-600.css";
 import styles from "./tickets.module.css";
 
 const pricing = `General Admission ${ticketPrice} · Student ${studentPrice}`;
-export const metadata = pageMeta("/tickets", `Tickets · ${pricing}`, `Baltimore Tech Week, ${site.dates}. ${pricing}. Both passes include hands-on workshops, networking and the opening and closing celebrations.`);
+export const metadata = pageMeta("/tickets", `Tickets · ${pricing}`, `Baltimore Tech Week, ${site.dates}. ${pricing}. Passes include hands-on workshops, networking and the closing celebration; the kickoff is free.`);
 
 const benefits = [
-  ["Monday night at NOLA", `Coming solo? Start at ${kickoffVenue.name} from ${kickoffVenue.time}. Ask someone which workshop they’re heading to tomorrow.`],
+  ["Free kickoff at NOLA", `Coming solo? Start at ${kickoffVenue.name} from ${kickoffVenue.time}. Ask someone which workshop they’re heading to tomorrow.`],
   ["Hands-on workshops at 4MLK", "Try AI tools for your next marketing campaign and learn practical ways to keep your accounts secure."],
   ["From idea to first customer", "Ask local founders what went into the first version of their app, what they left out and how they found customers."],
   ["Career conversations over lunch", "Deciding between a certification and a portfolio project? Ask people working in tech what helped them get hired."],
@@ -35,6 +35,7 @@ export default function TicketsPage() {
             </article>
           ))}
         </section>
+        <p className={styles.terms}><strong>Closing celebration only</strong> · {closingPartyPrice} at {closingVenue.name}.</p>
         <p className={styles.terms}><strong>Student rate</strong> · {studentPolicy}</p>
         <PassAction tickets id="ticket-list" />
         <h2 className={styles.heading}>One pass takes you from NOLA to Unity</h2>
@@ -48,7 +49,7 @@ export default function TicketsPage() {
         </ul>
         <p className={styles.terms}>Room capacity varies. Some sessions may require a separate RSVP.</p>
         <div className={styles.links}>
-          <Link href="/schedule">Explore the Tech Week Guide <ArrowRight aria-hidden="true" /></Link>
+          <Link href="/about">Plan your week <ArrowRight aria-hidden="true" /></Link>
         </div>
       </div>
     </main>

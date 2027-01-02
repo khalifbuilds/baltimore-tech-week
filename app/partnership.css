@@ -380,6 +380,10 @@
 .host-actions p { font-size: .94rem; }
 .host-actions time { font-weight: 700; }
 .host-intro a:focus-visible { outline: 3px solid #215988; outline-offset: 4px; }
+.host-looking-for { margin-top: 2.5rem; padding: 1.25rem 1.5rem; background: #fffaf0; border-radius: .8rem; }
+.host-looking-for h3 { margin: 0 0 .7rem; font-size: 1.2rem; }
+.host-looking-for ul { margin: 0; padding-left: 1.25rem; }
+.host-looking-for li + li { margin-top: .4rem; }
 #packages { scroll-margin-top: 6rem; }
 @media (max-width: 900px) {
   .host-opening { grid-template-columns: 1fr; gap: 1.5rem; }

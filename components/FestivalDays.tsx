@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { HarborPrint } from "@/components/HarborPrint";
-import { closingVenue, hq, pillars, morningVenue, kickoffVenue } from "@/lib/site";
+import { closingVenue, hq, pillars, morningVenue, kickoffVenue, sparkVenue } from "@/lib/site";
 
 export function FestivalDays({ preview = false }: { preview?: boolean }) {
   return (
@@ -26,7 +26,7 @@ export function FestivalDays({ preview = false }: { preview?: boolean }) {
                   ? <>
                       Explore careers in AI and cybersecurity through hands-on workshops and talks at {hq.venue} · 9 AM–5 PM.
                       <br /><br />
-                      Over lunch, ask local professionals which skills helped them land their first tech job.
+                      Over lunch, ask local professionals which skills helped them land their first tech job. End with coworking at {sparkVenue.name} · {sparkVenue.time}.
                     </>
                   : <>
                       Meet Baltimore founders at {hq.venue} and learn how they turned ideas into apps and found their first customers · 9 AM–5 PM.
@@ -43,6 +43,9 @@ export function FestivalDays({ preview = false }: { preview?: boolean }) {
               ) : (
                 <div className="day-locations">
                   <VenueLink label="Main program · 9 AM–5 PM" name={hq.venue} href={hq.mapsUrl} />
+                  {id === "tuesday" && (
+                    <VenueLink label={`Coworking event · ${sparkVenue.time}`} name={sparkVenue.name} href={sparkVenue.mapsUrl} />
+                  )}
                   {id === "wednesday" && (
                     <VenueLink label={`Closing celebration · ${closingVenue.time}`} name={closingVenue.name} href={closingVenue.mapsUrl} />
                   )}

@@ -8,9 +8,9 @@ Put your organization in front of students, founders and local businesses. No se
 
 Single choice · Required · Show all three options on this page.
 
-- **Community Sponsor · $500** — Linked logo on our sponsor page and recognition in a shared social thank-you.
-- **Supporting Sponsor · $1,000** — Everything in Community, plus a dedicated social post and a feature in one festival email.
-- **Presenting Sponsor · $2,500** — Everything in Supporting, plus prominent homepage logo placement, on-site signage at 4MLK and a thank-you from the festival team during opening remarks.
+- **Community Sponsor · $250** — Linked logo on our sponsor page and recognition in a shared social thank-you.
+- **Silver Sponsor · $500** — Everything in Community, plus event signage and recognition in a shared social thank-you.
+- **Gold Sponsor · $1,000** — Everything in Silver, plus priority placement, a social post, an email feature and recognition at the closing celebration.
 
 ## 2. Organization name
 Short answer · Required

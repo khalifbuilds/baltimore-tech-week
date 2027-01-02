@@ -13,6 +13,7 @@ import type { Metadata } from "next";
 export const ticketAllocation = 175;
 export const ticketPrice = "$50";
 export const studentPrice = "$25";
+export const closingPartyPrice = "$30";
 export const ticketUrl = "https://getwicon.com/bmoretechweekevents/tickets";
 // Add approved photos and published offers only. Empty entries stay off the site.
 export const venuePhotos: Record<string, { src: string; alt: string; credit: string }> = {};
@@ -24,6 +25,12 @@ export const morningVenue = {
   name: "Tribe Social Cafe",
   street: "233 E. Redwood St.",
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Tribe+Social+Cafe+233+E+Redwood+St+Baltimore+MD",
+};
+export const sparkVenue = {
+  name: "Spark Baltimore",
+  time: "6–8 PM",
+  street: "8 Market Place",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Spark%20Baltimore%208%20Market%20Place%20Baltimore%20MD",
 };
 export const kickoffVenue = {
   name: "NOLA Seafood & Spirits",
@@ -37,7 +44,7 @@ export const closingVenue = {
   street: "111 W. Centre St.",
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Unity%20Bar%20%26%20Restaurant%2C%20Baltimore%2C%20MD",
 };
-export const passCoverage = "Both passes include the kickoff at NOLA, two days of talks, workshops and networking at 4MLK, and the closing celebration at Unity.";
+export const passCoverage = "Both passes include two days of talks, workshops and networking at 4MLK, plus the closing celebration at Unity. The kickoff at NOLA is free.";
 export const ticketsSoonHint = "Baltimore Tech Week · April 26–28, 2027 · Baltimore, MD";
 
 /** Community “Fund a seat” sponsorship is currently hidden. */
@@ -67,7 +74,7 @@ export const sponsorPaths = [
 ] as const;
 
 export const ticketPricing = `${ticketPrice} general admission · ${studentPrice} for students`;
-const festivalTheme = "Three days. One tech community.";
+const festivalTheme = "Work with us by day. Go out with us by night.";
 
 export const hostAndSponsorDeadline = {
   date: "2027-03-05",
@@ -222,8 +229,8 @@ export const pillars: Pillar[] = [
     night: "Learn",
     question: "What will you build?",
     tagline: "Learn.",
-    summary: "Explore careers in cybersecurity, pick up ways to protect your accounts and join a speed networking roundtable. Bring a question for the speakers.",
-    purpose: "Full programming to be announced.",
+    summary: "Explore careers in cybersecurity, pick up ways to protect your accounts and join a speed networking roundtable. End the day at a coworking event at Spark Baltimore.",
+    purpose: "Full programming followed by a coworking event at Spark Baltimore.",
     stops: [],
   },
   {
@@ -334,12 +341,8 @@ export const nav = {
   primary: [
     { href: "/", label: "Home" },
     { href: "/about", label: "About" },
-    { href: "/schedule", label: "Tech Week Guide" },
-  ],
-  involved: [
     { href: "/partners", label: "Host an Event", description: "Lead a workshop, panel or demo.", compactDescription: "Share your expertise." },
-    { href: "/sponsors", label: "Become a Sponsor", description: "Invest in Baltimore’s tech community.", compactDescription: "Invest in Baltimore’s future." },
-    { href: "/volunteer", label: "Volunteer", description: "Join the crew behind Tech Week.", compactDescription: "Help make Tech Week happen." },
+    { href: "/sponsors", label: "Sponsor Us", description: "Invest in Baltimore’s tech community.", compactDescription: "Invest in Baltimore’s future." },
   ],
 };
 
@@ -376,16 +379,16 @@ export const exhibitors: Exhibitor[] = [];
 
 export const sponsorPackages = [
   {
-    id: "community", name: "Community Sponsor", price: "$500",
+    id: "community", name: "Community Sponsor", price: "$250",
     summary: "A linked logo on our sponsor page and recognition in a shared social thank-you.",
   },
   {
-    id: "supporting", name: "Supporting Sponsor", price: "$1,000",
-    summary: "Everything in Community, plus a dedicated social post and a feature in one Tech Week email.",
+    id: "silver", name: "Silver Sponsor", price: "$500",
+    summary: "Everything in Community, plus event signage and recognition in a shared social thank-you.",
   },
   {
-    id: "presenting", name: "Tech Week Presenting Sponsor", price: "$2,500",
-    summary: "Everything in Supporting, plus prominent homepage logo placement, signage at 4MLK and a thank-you during opening remarks.",
+    id: "gold", name: "Gold Sponsor", price: "$1,000",
+    summary: "Everything in Silver, plus priority placement, a social post, an email feature and recognition at the closing celebration.",
   },
 ];
 
