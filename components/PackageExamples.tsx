@@ -25,6 +25,18 @@ import goldEmailFeature from "@/images/packages/gold-email-feature.webp";
 import goldOpeningCelebration from "@/images/packages/gold-opening-celebration.webp";
 
 const examples = {
+  Community: [
+    {
+      label: "Website",
+      src: communityWebsite,
+      alt: "A Community sponsor’s logo linked on the Tech Week website.",
+    },
+    {
+      label: "Social post",
+      src: silverSocialPost,
+      alt: "A shared Tech Week social thank-you post featuring a Community sponsor.",
+    },
+  ],
   "Community Host": [
     {
       label: "Session room",
@@ -157,7 +169,7 @@ function Example({ tier, label, src, alt }: { tier: Tier } & (typeof examples)[T
 }
 
 export function PackageExamples({ tier }: { tier: Tier }) {
-  const isHost = tier !== "Gold" && tier !== "Silver";
+  const isHost = tier === "Community Host" || tier === "Signature Host" || tier === "Presenting Host";
 
   return (
     <div className={styles.examples}>

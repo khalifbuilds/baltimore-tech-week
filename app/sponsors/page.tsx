@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
-import Image from "next/image";
 import { HarborPrint } from "@/components/HarborPrint";
 import { PackageExamples } from "@/components/PackageExamples";
 import { hostAndSponsorDeadline, pageMeta, site } from "@/lib/site";
@@ -73,9 +72,9 @@ export default function SponsorsPage() {
                     <li key={benefit}><Check aria-hidden="true" size={20} />{benefit}</li>
                   ))}
                 </ul>
-                {name !== "Community" ? <div className={styles.examples}>
+                <div className={styles.examples}>
                   <PackageExamples tier={name} />
-                </div> : null}
+                </div>
                 {name === "Community" ? <p className={styles.passNote}>Community does not include Tech Week passes.</p> : null}
                 {name === "Silver" ? <p className={styles.passNote}>Silver does not include Tech Week passes.</p> : null}
                 <a href={sponsorUrl} className="guide-button" target="_blank" rel="noopener noreferrer">
@@ -89,17 +88,6 @@ export default function SponsorsPage() {
             <p><em>Want to teach instead? <Link href="/partners">Hosting is free. Apply to host.</Link></em></p>
             <p>Questions? Email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
           </footer>
-          <section className={styles.food} aria-labelledby="food-heading">
-            <div className={styles.foodPhoto}>
-              <Image src="/images/coffee-croissants.jpg" alt="Coffee and fresh pastries on a wooden tray" fill sizes="(max-width: 760px) 92vw, (max-width: 1280px) 42vw, 520px" />
-            </div>
-            <div>
-              <p className="week-kicker">Food &amp; Beverage Partners</p>
-              <h2 id="food-heading">Help fuel Baltimore Tech Week</h2>
-              <p className={styles.foodIntro}>Bring a taste of your restaurant, café, or bakery to Tech Week. We’re looking for local brands to donate drinks, snacks, breakfast or lunch between sessions.</p>
-              <a className="guide-button" href="https://tally.so/r/laRA8X" target="_blank" rel="noopener noreferrer">Send a food or beverage proposal <ArrowUpRight aria-hidden="true" /></a>
-            </div>
-          </section>
         </div>
       </div>
     </main>
